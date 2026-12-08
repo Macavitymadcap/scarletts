@@ -1,0 +1,282 @@
+[
+	{
+		"priority": 100,
+		"start_time": "2026-12-15T18:00:00+00:00",
+		"duration": 3,
+		"display_name": {
+			"de": "Probe Pro",
+			"en": "Rehearsal Pro",
+			"es": "Ensayo Pro"
+		},
+		"price": {
+			"currency": "GBP",
+			"amount": "60.00"
+		},
+		"site": {
+			"id": 1,
+			"name": "Bristol, Lincoln Street",
+			"currency": "GBP",
+			"iso_country": "GB",
+			"deck_slug": "lincoln-street-bristol",
+			"has_capture": true
+		},
+		"studio": {
+			"id": 2,
+			"name": "Studio 2",
+			"default_image_url": "https://kraken-files-prod.s3.eu-west-1.amazonaws.com/studio_images/33b0d114cb1750fe7c83d2ebf1160091_medium.jpg",
+			"capacity": 12,
+			"capture_status": true,
+			"pricing_summary": null,
+			"recommended_occupancy": null,
+			"maintenance_reason": {
+				"reason": "ac_unavailable",
+				"description": "This studio’s A/C is is currently unavailable or is scheduled for maintenance, and may be unavailable during your booking.",
+				"banner_id": 1,
+				"join_record_id": 30
+			},
+			"promo_reason": {
+				"reason": "Promo",
+				"description": "20% OFF 4+ HOURS / 24Hrs LOCKOUT £96",
+				"banner_id": 3,
+				"join_record_id": 246
+			}
+		},
+		"studio_type": {
+			"id": 3,
+			"name": "Rehearsal Pro",
+			"position": 4,
+			"studio_supertype": {
+				"id": 1,
+				"name": "Rehearsal"
+			},
+			"required_verification_level": 2,
+			"tier": "Pro",
+			"equipment_summary": {
+				"en": "Drumkit (with cymbals), bass and guitar amps"
+			},
+			"best_for": {
+				"en": "Large group practice"
+			}
+		},
+		"first_hour_price": {
+			"currency": "GBP",
+			"amount": "20.00"
+		},
+		"booking_status": {
+			"reason": "studio_unavailable",
+			"status": false
+		},
+		"booking_only_price": {
+			"currency": "GBP",
+			"amount": "60.00"
+		}
+	},
+	{
+		"priority": 2,
+		"start_time": "2026-12-15T18:00:00+00:00",
+		"duration": 3,
+		"display_name": {
+			"de": "DJ Standard",
+			"en": "DJ Standard",
+			"es": "DJ Standard"
+		},
+		"price": {
+			"currency": "GBP",
+			"amount": "35.70"
+		},
+		"site": {
+			"id": 1,
+			"name": "Bristol, Lincoln Street",
+			"currency": "GBP",
+			"iso_country": "GB",
+			"deck_slug": "lincoln-street-bristol",
+			"has_capture": true
+		},
+		"studio": {
+			"id": 158,
+			"name": "Studio 10",
+			"default_image_url": "https://kraken-files-prod.s3.eu-west-1.amazonaws.com/studio_images/1723ef8d0f832ade59ede71a5e718501_medium.jpg",
+			"capacity": 5,
+			"capture_status": true,
+			"pricing_summary": null,
+			"recommended_occupancy": null,
+			"maintenance_reason": null,
+			"promo_reason": {
+				"reason": "Promo",
+				"description": "15% OFF 3 HRS / 25% OFF 4+ HRS",
+				"banner_id": 3,
+				"join_record_id": 331
+			}
+		},
+		"studio_type": {
+			"id": 6,
+			"name": "DJ Standard",
+			"position": 0,
+			"studio_supertype": {
+				"id": 2,
+				"name": "DJ"
+			},
+			"required_verification_level": 2,
+			"tier": "Standard",
+			"equipment_summary": {
+				"en": "2-deck Pioneer setup"
+			},
+			"best_for": {
+				"en": "Beginners and solo mixing sessions"
+			}
+		},
+		"first_hour_price": {
+			"currency": "GBP",
+			"amount": "14.00"
+		},
+		"booking_status": {
+			"status": true
+		},
+		"booking_only_price": {
+			"currency": "GBP",
+			"amount": "35.70"
+		}
+	},
+	{
+		"priority": 2,
+		"start_time": "2026-12-15T18:00:00+00:00",
+		"duration": 3,
+		"display_name": {
+			"de": "PROBE LITE",
+			"en": "REHEARSAL LITE",
+			"es": "ENSAYO LITE"
+		},
+		"price": {
+			"currency": "GBP",
+			"amount": "39.00"
+		},
+		"site": {
+			"id": 1,
+			"name": "Bristol, Lincoln Street",
+			"currency": "GBP",
+			"iso_country": "GB",
+			"deck_slug": "lincoln-street-bristol",
+			"has_capture": true
+		},
+		"studio": {
+			"id": 6,
+			"name": "Studio 6",
+			"default_image_url": "https://kraken-files-prod.s3.eu-west-1.amazonaws.com/studio_images/27e43de9-1a1f-450f-b6b1-93f6bf1e3a6b_medium.jpg",
+			"capacity": 7,
+			"capture_status": null,
+			"pricing_summary": null,
+			"recommended_occupancy": null,
+			"maintenance_reason": {
+				"reason": "ac_unavailable",
+				"description": "This studio’s A/C is is currently unavailable or is scheduled for maintenance, and may be unavailable during your booking.",
+				"banner_id": 1,
+				"join_record_id": 34
+			},
+			"promo_reason": {
+				"reason": "Promo",
+				"description": "20% OFF 4+ HOURS / 24Hrs LOCKOUT £90",
+				"banner_id": 3,
+				"join_record_id": 250
+			}
+		},
+		"studio_type": {
+			"id": 136,
+			"name": "Rehearsal Lite",
+			"position": 1,
+			"studio_supertype": {
+				"id": 1,
+				"name": "Rehearsal"
+			},
+			"required_verification_level": 2,
+			"tier": "Lite",
+			"equipment_summary": {
+				"en": "Drumkit + cymbals, PA system, no amps"
+			},
+			"best_for": {
+				"en": "Solo or duo practice"
+			}
+		},
+		"first_hour_price": {
+			"currency": "GBP",
+			"amount": "13.00"
+		},
+		"booking_status": {
+			"status": true
+		},
+		"booking_only_price": {
+			"currency": "GBP",
+			"amount": "39.00"
+		}
+	},
+	{
+		"priority": 6,
+		"start_time": "2026-12-15T18:00:00+00:00",
+		"duration": 3,
+		"display_name": {
+			"de": "Probe Standard",
+			"en": "Rehearsal Standard",
+			"es": "Ensayo Standard"
+		},
+		"price": {
+			"currency": "GBP",
+			"amount": "45.00"
+		},
+		"site": {
+			"id": 1,
+			"name": "Bristol, Lincoln Street",
+			"currency": "GBP",
+			"iso_country": "GB",
+			"deck_slug": "lincoln-street-bristol",
+			"has_capture": true
+		},
+		"studio": {
+			"id": 3,
+			"name": "Studio 3",
+			"default_image_url": "https://kraken-files-prod.s3.eu-west-1.amazonaws.com/studio_images/5233e885-271e-40f9-bb4b-078c333342f3_medium.jpg",
+			"capacity": 8,
+			"capture_status": null,
+			"pricing_summary": null,
+			"recommended_occupancy": null,
+			"maintenance_reason": {
+				"reason": "ac_unavailable",
+				"description": "This studio’s A/C is is currently unavailable or is scheduled for maintenance, and may be unavailable during your booking.",
+				"banner_id": 1,
+				"join_record_id": 31
+			},
+			"promo_reason": {
+				"reason": "Promo",
+				"description": "20% OFF 4+ HOURS / 24Hrs LOCKOUT £96",
+				"banner_id": 3,
+				"join_record_id": 247
+			}
+		},
+		"studio_type": {
+			"id": 1,
+			"name": "Rehearsal Standard",
+			"position": 2,
+			"studio_supertype": {
+				"id": 1,
+				"name": "Rehearsal"
+			},
+			"required_verification_level": 2,
+			"tier": "Standard",
+			"equipment_summary": {
+				"en": "Drumkit (no cymbals), bass and guitar amps"
+			},
+			"best_for": {
+				"en": "Small group practice"
+			}
+		},
+		"first_hour_price": {
+			"currency": "GBP",
+			"amount": "15.00"
+		},
+		"booking_status": {
+			"status": true
+		},
+		"booking_only_price": {
+			"currency": "GBP",
+			"amount": "45.00"
+		}
+	}
+]
