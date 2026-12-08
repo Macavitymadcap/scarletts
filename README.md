@@ -39,7 +39,8 @@ Run `bunx wrangler login` once before deploying or uploading.
 | `src/pages/` | One component per page |
 | `src/styles/` | Design tokens, component styles and page styles |
 | `src/build.tsx` | Renders every page into `dist/` |
-| `src/worker/` | The crew calendar: Hono routes, views, D1 queries and Access checks |
+| `src/worker/` | The crew area: Hono routes, views, D1 queries and Access checks |
+| `src/worker/studios/` | Availability checks for each rehearsal studio |
 | `migrations/` | D1 schema for the crew calendar |
 | `scripts/` | Photo preparation and media upload |
 | `public/` | Files copied into `dist/` unchanged |
@@ -136,6 +137,37 @@ public gigs from D1 (`D1_GIGS=1`); a failed read stops the deploy rather
 than dropping gigs. The deploy job also runs every morning and when someone
 presses "Publish now". Gigs in `src/content/gigs.ts` still work and win over
 a crew gig with the same date and venue.
+
+### Studio search
+
+`/crew/studios` checks four Bristol rehearsal studios for a free room at a
+date and start time, for 3 hours unless you pick another length. It only
+checks: you book on the studio's own site, through the links it shows.
+
+Each studio loads in its own request, so a slow or broken site shows "Couldn't
+check" without holding up the others, and each request stays inside the free
+plan's CPU limit. Each check gives up after 8 seconds.
+
+| Studio | Where the data comes from |
+| ------ | ------------------------- |
+| Room 4 | The read-only availability API that its Bookaroo site publishes |
+| Pirate | The search API that `book.pirate.com` uses, for Lincoln Street |
+| Factory | The HTML that its booking page loads, parsed with `HTMLRewriter` |
+| Brunel | The Wix Bookings API that its own calendar calls |
+
+Pirate, Factory and Brunel are not public APIs, so they can change without
+warning. When one breaks, its tests still pass against the saved responses in
+`test/worker/studios/fixtures/`. Compare a fresh response with the fixture to
+find what changed.
+
+Some limits come from the studios:
+
+- Room 4 needs 4 hours at some peak times, which its API does not list.
+- Factory sells fixed blocks, so a room is free only if a free block covers
+  the session.
+- Brunel lists each room-and-length pair as a separate Wix service, so it
+  takes 1 to 5 hours only. The service IDs are in `src/worker/studios/brunel.ts`.
+  If Brunel adds or renames a room, update them from the site's services list.
 
 ### Local development
 

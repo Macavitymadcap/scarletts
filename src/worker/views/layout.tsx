@@ -3,7 +3,7 @@ import { Tricolour } from '../../components/ui';
 import { site } from '../../site';
 import type { Member } from '../db';
 
-export type CrewSection = 'calendar' | 'settings';
+export type CrewSection = 'calendar' | 'studios' | 'settings';
 
 const FONTS =
 	'https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;800&family=Special+Elite&display=swap';
@@ -20,6 +20,7 @@ const HTMX_CONFIG = JSON.stringify({
 
 const links: { section: CrewSection; label: string; href: string }[] = [
 	{ section: 'calendar', label: 'Calendar', href: '/crew' },
+	{ section: 'studios', label: 'Studios', href: '/crew/studios' },
 	{ section: 'settings', label: 'Feed & publishing', href: '/crew/settings' },
 ];
 

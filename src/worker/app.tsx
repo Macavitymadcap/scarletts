@@ -29,9 +29,19 @@ import {
 import { type FormValues, formValuesFor, parseEventForm } from './event-form';
 import { toIcs } from './ics';
 import { requestPublish } from './publish';
+import {
+	checkStudio,
+	DEFAULT_HOURS,
+	isStudioId,
+	parseStudioQuery,
+	studioOrder,
+	studios,
+} from './studios';
+import type { Fetcher } from './studios/types';
 import { EventPage } from './views/event';
 import { MonthPage } from './views/month';
 import { type PublishState, SettingsPage } from './views/settings';
+import { StudioResults, StudiosPage } from './views/studios';
 
 export type Env = {
 	DB: Database;
@@ -49,7 +59,11 @@ type CrewContext = Context<CrewEnv>;
 export type AppOptions = {
 	keysFor?: (teamDomain: string) => KeySource;
 	now?: () => Temporal.Instant;
+	/** Fetches studio availability; tests swap in canned responses. */
+	fetchStudio?: Fetcher;
 };
+
+const STUDIO_SEARCH_START = '18:00';
 
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1']);
 const FEED_HISTORY_DAYS = 180;
@@ -104,6 +118,7 @@ const blankEvent = (date: string): EventInput => ({
 export const createApp = ({
 	keysFor = cachedKeys,
 	now = () => Temporal.Now.instant(),
+	fetchStudio = (url, init) => fetch(url, init),
 }: AppOptions = {}): Hono<{ Bindings: Env }> => {
 	const signedInEmail = async (c: CrewContext): Promise<string | null> => {
 		const { hostname } = new URL(c.req.url);
@@ -232,6 +247,52 @@ export const createApp = ({
 		const { month } = await formStrings(c);
 		const back = parseMonth(month, date).toString();
 		return goTo(c, `/crew?month=${back}`);
+	});
+
+	crew.get('/studios', (c) => {
+		const today = londonToday(now());
+		const { date, start, hours } = c.req.query();
+		const values = {
+			date: date ?? today,
+			start: start ?? STUDIO_SEARCH_START,
+			hours: hours ?? String(DEFAULT_HOURS),
+		};
+		if (date === undefined && start === undefined) {
+			return c.html(<StudiosPage member={c.get('member')} values={values} />);
+		}
+		const parsed = parseStudioQuery({ date, start, hours }, today);
+		if (!parsed.ok) {
+			return c.html(
+				<StudiosPage
+					member={c.get('member')}
+					values={values}
+					errors={parsed.errors}
+				/>,
+				422,
+			);
+		}
+		return c.html(
+			<StudiosPage
+				member={c.get('member')}
+				values={values}
+				search={{
+					query: parsed.value,
+					studios: studioOrder.map((id) => studios[id]),
+				}}
+			/>,
+		);
+	});
+
+	crew.get('/studios/results/:studio', async (c) => {
+		const id = c.req.param('studio');
+		if (!isStudioId(id)) return c.notFound();
+		const parsed = parseStudioQuery(c.req.query(), londonToday(now()));
+		if (!parsed.ok) return c.text(parsed.errors.join(' '), 422);
+		const studio = studios[id];
+		const check = await checkStudio(studio, parsed.value, fetchStudio);
+		return c.html(
+			<StudioResults studio={studio} query={parsed.value} check={check} />,
+		);
 	});
 
 	crew.get('/settings', async (c) => {
